@@ -123,7 +123,7 @@ public final class MenuManager implements Listener {
         meta.setLore(colored);
         meta.addItemFlags(ItemFlag.values());
         if (glow) {
-            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+            meta.addEnchant(Enchantment.DURABILITY, 1, true);
         }
         stack.setItemMeta(meta);
         return stack;
