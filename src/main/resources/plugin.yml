@@ -1,0 +1,24 @@
+name: LumiVein
+main: me.lumivein.plugin.LumiVeinPlugin
+version: ${project.version}
+api-version: '1.20'
+folia-supported: true
+load: POSTWORLD
+authors: [LumiVein]
+description: 3D Glowing Ores resource pack manager with GUI, cave sparkles and update checker
+website: https://www.curseforge.com/minecraft/texture-packs/lumivein-3d-glowing-ores
+
+commands:
+  lumivein:
+    description: Open the LumiVein settings menu
+    usage: /<command> [reload|update]
+    aliases: [lv, lumi]
+    permission: lumivein.use
+
+permissions:
+  lumivein.use:
+    description: Open the LumiVein menu and toggle the pack for yourself
+    default: true
+  lumivein.admin:
+    description: Admin features (sparkles toggle, reload, update notifications)
+    default: op

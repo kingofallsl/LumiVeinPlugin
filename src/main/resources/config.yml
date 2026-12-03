@@ -1,0 +1,122 @@
+# ============================================================
+#  LumiVein 3D Glowing Ores - configuration
+#  Color codes use the '&' character.
+# ============================================================
+
+resource-pack:
+  # Direct download link to the pack .zip (must be a direct file link, not a web page).
+  # Host the zip on GitHub Releases, your own web server, Modrinth CDN, etc.
+  url: "https://example.com/Lumivein_3D_Glowing_Ores_v1_0.zip"
+  # SHA1 hash of the hosted zip file (40 hex characters). Leave empty to skip hash checking.
+  # The value below is the SHA1 of Lumivein_3D_Glowing_Ores_v1_0__5_.zip. Recalculate it if you re-host a different file.
+  sha1: "39b31e5adfb63cfe27c39ccaa9e693652702fc07"
+  # Send the pack to players automatically when they join.
+  prompt-on-join: true
+  # Delay (in ticks) between joining and the pack prompt. 20 ticks = 1 second.
+  join-delay-ticks: 40
+  # Text shown on the client's resource pack prompt screen.
+  prompt: "&bLumiVein &7- &a3D Glowing Ores"
+  # Kick players that decline or fail to download the pack.
+  force: false
+
+messages:
+  prefix: "&b&l[LumiVein] "
+  no-permission: "&cYou do not have permission to do that."
+  player-only: "&cThis command can only be used by a player."
+  pack-not-configured: "&cThe resource pack URL has not been configured by the server owner yet."
+  pack-enabled: "&aThe 3D resource pack is now &lENABLED &afor you. Downloading..."
+  pack-disabled: "&eThe 3D resource pack is now &lDISABLED &efor you."
+  pack-disabled-manual: "&7If it is still visible, open &fOptions > Resource Packs&7 or the server list entry and remove it, or reconnect."
+  pack-declined: "&cYou declined the LumiVein pack. Use &e/lumivein &cto enable it any time."
+  pack-failed: "&cThe LumiVein pack failed to download. Please try again with &e/lumivein&c."
+  kick-declined: "&cThis server requires the LumiVein 3D Glowing Ores resource pack."
+  sparkles-on: "&aCave sparkles are now &lENABLED&a."
+  sparkles-off: "&eCave sparkles are now &lDISABLED&e."
+  reloaded: "&aConfiguration reloaded."
+  update-checking: "&7Checking for updates..."
+  update-none: "&aYou are running the latest version."
+  update-failed: "&cCould not check for updates."
+
+# Notification sent when the pack finished loading on the client.
+join-message:
+  enabled: true
+  # CHAT, ACTIONBAR or BOTH
+  mode: BOTH
+  chat: "&b&l[LumiVein] &a3D Glowing Ores Loaded! &7(Type /lumivein for settings)"
+  actionbar: "&b&l[LumiVein] &a3D Glowing Ores Loaded!"
+
+cave-sparkles:
+  # Global switch (also toggled from the admin button in the GUI).
+  enabled: true
+  # How often sparkles are produced, in ticks.
+  interval-ticks: 20
+  # Radius (in blocks) around each player that is sampled for ores.
+  radius: 10
+  # Random block positions sampled per player each cycle (lower = cheaper).
+  samples-per-cycle: 300
+  # Maximum number of sparkle bursts per player each cycle.
+  max-bursts-per-cycle: 6
+  # Only ores next to a dark air pocket sparkle (light level 0-15).
+  max-light-level: 7
+  # Any valid Bukkit Particle name (END_ROD, GLOW, WAX_ON, ELECTRIC_SPARK...).
+  particle: "END_ROD"
+  particles-per-burst: 3
+  disabled-worlds: []
+  # Every block whose name ends with _ORE (vanilla and modded) plus ANCIENT_DEBRIS is detected.
+  # Add extra material-name fragments here for modded ores with unusual names.
+  extra-ore-name-contains: []
+
+gui:
+  title: "&b&lLumiVein &8| &7Settings"
+
+info:
+  loaders:
+    - "Paper"
+    - "Folia"
+    - "Purpur"
+    - "Spigot"
+    - "Arclight (hybrid)"
+  # Mods that have 3D glowing ore models in the resource pack.
+  mods:
+    - "Applied Energistics 2"
+    - "Thermal"
+    - "Mekanism"
+    - "Immersive Engineering"
+    - "Tech Reborn"
+    - "Create"
+    - "Powah"
+    - "Draconic Evolution"
+    - "Mythic Metals"
+    - "Allthemodium"
+    - "Silent Gear"
+    - "Occultism"
+    - "Eidolon"
+    - "Forbidden & Arcanus"
+    - "ElementalCraft"
+    - "Ars Nouveau"
+    - "Ad Astra"
+    - "Blue Skies"
+    - "BetterEnd"
+    - "BetterNether"
+    - "Deeper and Darker"
+    - "Galosphere"
+    - "Ice and Fire"
+    - "Tinkers' Construct"
+
+update-checker:
+  enabled: true
+  # MODRINTH_JSON: the URL returns the Modrinth "list project versions" JSON (newest first).
+  # TEXT: the URL returns just the latest version number as plain text.
+  # AUTO: detect automatically.
+  type: AUTO
+  # Change "lumivein" to your real Modrinth project slug or ID, or point to your own text file.
+  url: "https://api.modrinth.com/v2/project/lumivein/version"
+  # Link opened when an admin clicks the update message.
+  download-url: "https://www.curseforge.com/minecraft/texture-packs/lumivein-3d-glowing-ores"
+  # Tell admins (lumivein.admin) on join.
+  notify-admins-on-join: true
+  # Minimum minutes between two remote checks.
+  cache-minutes: 60
+  message: "&b&l[LumiVein] &eA new update is available! "
+  link-text: "&a&n[Click Here to Download]"
+  hover-text: "&7Click to open the download page"
